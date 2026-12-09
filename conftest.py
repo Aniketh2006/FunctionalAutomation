@@ -57,7 +57,12 @@ def home_page(page,base_url):
     )
 
     assert response is not None
-    assert response.ok
+    assert response.ok, (
+        f"Frontend HTTP {response.status}; "
+        f"URL: {response.url}; "
+        f"Server: {response.headers.get('server')}; "
+        f"Cloudflare mitigation: {response.headers.get('cf-mitigated')}"
+    )
 
     page.locator(
         "[data-test='nav-sign-in']"
