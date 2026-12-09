@@ -86,14 +86,27 @@ def login_page(page,base_url):
 @pytest.fixture(scope="session")
 def credentials():
 
+    mode=os.getenv("TEST_ACCOUNT_MODE","manual").lower()
+
+    if mode=="auto":
+
+        from api.test_account import create_test_account
+
+        api_url=os.getenv("API_URL")
+
+        assert api_url,"API_URL missing"
+
+        return create_test_account(api_url)
+
+    assert mode=="manual","Invalid TEST_ACCOUNT_MODE"
+
     email=os.getenv("TEST_EMAIL")
     password=os.getenv("TEST_PASSWORD")
 
-    if not email or not password:
-        pytest.skip("Demo credentials not configured")
+    assert email and password,"Demo credentials not configured"
 
-    if email=="YOUR_DEMO_EMAIL" or password=="YOUR_DEMO_PASSWORD":
-        pytest.skip("Replace placeholder credentials")
+    assert email!="YOUR_DEMO_EMAIL"
+    assert password!="YOUR_DEMO_PASSWORD"
 
     return email,password
 

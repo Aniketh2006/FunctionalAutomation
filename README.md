@@ -304,10 +304,11 @@ This test creates a simulated order and is disabled by default.
 The repository includes a manually triggered workflow
 for quick and full regression execution.
 
-Required repository secrets:
+The CI workflow automatically registers a fresh dedicated
+demo account. GitHub repository secrets are not required
+when automatic account mode is enabled.
 
-- TEST_EMAIL
-- TEST_PASSWORD
+Credentials and access tokens are retained in memory.
 
 Order creation is disabled in the CI workflow.
 
@@ -361,3 +362,38 @@ Computer Science and Engineering
 Manipal Institute of Technology
 
 Internship Learning Project
+
+
+## Dynamic Test Account Provisioning
+
+The public demo environment may periodically reset its data.
+To avoid depending on previously registered accounts, the
+framework supports automatic test account registration.
+
+### Automatic mode
+
+```bash
+TEST_ACCOUNT_MODE=auto ALLOW_TEST_ORDER=0 python -m pytest -m quick -v
+```
+
+### Manual mode
+
+```bash
+TEST_ACCOUNT_MODE=manual ALLOW_TEST_ORDER=0 python -m pytest -m quick -v
+```
+
+Automatic mode generates unique credentials and registers
+one account per test session when authentication is required.
+
+Local verification of automatic account provisioning:
+
+- Registration API: PASS
+- Authentication API: PASS
+- Customer profile: PASS
+- API and UI authentication tests: 4 passed
+
+Automatic registration reduces dependency on persistent test
+accounts. Database resets during execution may still cause
+test failures.
+
+Generated accounts may remain until the demo environment resets.
