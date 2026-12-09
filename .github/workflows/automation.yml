@@ -55,4 +55,4 @@ jobs:
           TEST_SUITE: ${{ inputs.suite }}
         run: |
           python -m pytest -m "$TEST_SUITE" -v \
-            --tb=no --show-capture=no
+            --tb=short --show-capture=no --maxfail=1
