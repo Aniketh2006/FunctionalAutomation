@@ -302,7 +302,7 @@ This test creates a simulated order and is disabled by default.
 ## GitHub Actions
 
 The repository includes a manually triggered workflow
-for quick and full regression execution.
+for quick and full API regression execution.
 
 The CI workflow automatically registers a fresh dedicated
 demo account. GitHub repository secrets are not required
@@ -397,3 +397,19 @@ accounts. Database resets during execution may still cause
 test failures.
 
 Generated accounts may remain until the demo environment resets.
+
+
+## Cloud CI Execution Scope
+
+GitHub-hosted browser requests to the Toolshop frontend
+returned HTTP 403 with a Cloudflare challenge.
+
+Therefore, GitHub Actions executes direct API tests,
+while the complete functional UI suite remains available
+for local Playwright execution.
+
+Cloud quick API suite: 10 tests.
+Cloud full API suite: 20 tests.
+
+The frontend access restriction is documented rather
+than bypassed. All existing UI tests are retained.
